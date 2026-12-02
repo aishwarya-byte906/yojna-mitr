@@ -1,0 +1,66 @@
+[
+ {
+  "id": "CEN-PMKISAN", "name": "PM-KISAN Samman Nidhi", "department": "Ministry of Agriculture & Farmers Welfare", "level": "Central",
+  "states": ["ALL"],
+  "rules": [
+   {"field": "owns_land", "op": "eq", "value": "yes", "label": "Your family owns cultivable land", "label_hi": "आपके परिवार के पास खेती योग्य ज़मीन है"},
+   {"field": "income_tax_payer", "op": "eq", "value": "no", "label": "You are not an income tax payer", "label_hi": "आप आयकर दाता नहीं हैं"},
+   {"type": "manual", "label": "You are not an institutional landholder or a holder of a high constitutional/government post", "label_hi": "आप संस्थागत भूस्वामी नहीं हैं और किसी उच्च संवैधानिक/सरकारी पद पर नहीं हैं"}
+  ],
+  "benefits": "₹6,000 per year in three instalments of ₹2,000, sent directly to your bank account",
+  "documents": ["Aadhaar", "Land ownership records", "Bank account details", "Mobile number"],
+  "procedure": ["Visit the official portal and open Farmers Corner", "Select New Farmer Registration", "Enter Aadhaar, state and other details", "Submit and complete e-KYC"],
+  "url": "https://pmkisan.gov.in", "last_verified": "SAMPLE - verify before use",
+  "i18n": {"hi": {"name": "पीएम-किसान सम्मान निधि", "benefits": "प्रति वर्ष ₹6,000, ₹2,000 की तीन किस्तों में, सीधे आपके बैंक खाते में",
+    "documents": ["आधार", "भूमि स्वामित्व के दस्तावेज़", "बैंक खाते का विवरण", "मोबाइल नंबर"],
+    "procedure": ["आधिकारिक पोर्टल पर जाकर 'किसान कॉर्नर' खोलें", "'नया किसान पंजीकरण' चुनें", "आधार, राज्य और अन्य विवरण भरें", "जमा करें और ई-केवाईसी पूरा करें"]}}
+ },
+ {
+  "id": "CEN-PMJAY", "name": "Ayushman Bharat PM-JAY", "department": "National Health Authority", "level": "Central",
+  "states": ["ALL"],
+  "rules": [
+   {"type": "any", "label": "Aged 70 or above, OR your family is in the official beneficiary list (check on pmjay.gov.in)", "label_hi": "आयु 70 वर्ष या अधिक, या आपका परिवार आधिकारिक लाभार्थी सूची में है (pmjay.gov.in पर जाँचें)",
+    "options": [{"field": "age", "op": "gte", "value": 70}, {"type": "manual"}]}
+  ],
+  "benefits": "Cashless hospital cover up to ₹5 lakh per family per year at empanelled hospitals (state participation may vary)",
+  "documents": ["Aadhaar", "Ration card", "Mobile number"],
+  "procedure": ["Check your name on the official beneficiary portal", "Visit an Ayushman Mitra at an empanelled hospital or Common Service Centre", "Complete verification and receive your card"],
+  "url": "https://pmjay.gov.in", "last_verified": "SAMPLE - verify before use",
+  "i18n": {"hi": {"name": "आयुष्मान भारत पीएम-जय", "benefits": "सूचीबद्ध अस्पतालों में प्रति परिवार प्रति वर्ष ₹5 लाख तक का कैशलेस इलाज (राज्य के अनुसार भिन्न हो सकता है)",
+    "documents": ["आधार", "राशन कार्ड", "मोबाइल नंबर"],
+    "procedure": ["आधिकारिक पोर्टल पर अपना नाम जाँचें", "सूचीबद्ध अस्पताल या कॉमन सर्विस सेंटर में 'आयुष्मान मित्र' से मिलें", "सत्यापन पूरा करें और कार्ड प्राप्त करें"]}}
+ },
+ {
+  "id": "CEN-PMAYG", "name": "PM Awas Yojana - Gramin", "department": "Ministry of Rural Development", "level": "Central",
+  "states": ["ALL"],
+  "rules": [
+   {"field": "residence", "op": "eq", "value": "rural", "label": "You live in a rural area", "label_hi": "आप ग्रामीण क्षेत्र में रहते हैं"},
+   {"field": "housing", "op": "in", "value": ["kutcha", "none"], "label": "You have no house, or live in a kutcha/dilapidated house", "label_hi": "आपके पास घर नहीं है, या आप कच्चे/जर्जर घर में रहते हैं"},
+   {"type": "manual", "label": "Your name is in the government's survey-based list (confirm with your Gram Panchayat)", "label_hi": "आपका नाम सरकारी सर्वेक्षण सूची में है (ग्राम पंचायत से पुष्टि करें)"}
+  ],
+  "benefits": "Financial help to build a pucca house (amount varies by region)",
+  "documents": ["Aadhaar", "Bank account", "Job card (if any)"],
+  "procedure": ["Ask your Gram Panchayat to confirm your name is on the list", "Provide documents for verification", "Follow the sanction and construction steps"],
+  "url": "https://pmayg.nic.in", "last_verified": "SAMPLE - verify before use",
+  "i18n": {"hi": {"name": "प्रधानमंत्री आवास योजना - ग्रामीण", "benefits": "पक्का घर बनाने के लिए आर्थिक सहायता (राशि क्षेत्र के अनुसार भिन्न)",
+    "documents": ["आधार", "बैंक खाता", "जॉब कार्ड (यदि हो)"],
+    "procedure": ["ग्राम पंचायत से पुष्टि करें कि आपका नाम सूची में है", "सत्यापन के लिए दस्तावेज़ दें", "स्वीकृति और निर्माण के चरणों का पालन करें"]}}
+ },
+ {
+  "id": "CEN-APY", "name": "Atal Pension Yojana", "department": "PFRDA / Ministry of Finance", "level": "Central",
+  "states": ["ALL"],
+  "rules": [
+   {"field": "age", "op": "gte", "value": 18, "label": "You are at least 18 years old", "label_hi": "आपकी आयु कम से कम 18 वर्ष है"},
+   {"field": "age", "op": "lte", "value": 40, "label": "You are 40 years old or younger", "label_hi": "आपकी आयु 40 वर्ष या उससे कम है"},
+   {"field": "has_bank_account", "op": "eq", "value": "yes", "label": "You have a savings bank account", "label_hi": "आपके पास बचत बैंक खाता है"},
+   {"field": "income_tax_payer", "op": "eq", "value": "no", "label": "You are not an income tax payer", "label_hi": "आप आयकर दाता नहीं हैं"}
+  ],
+  "benefits": "Fixed monthly pension of ₹1,000 to ₹5,000 from age 60, depending on your contribution",
+  "documents": ["Aadhaar", "Savings bank account", "Mobile number"],
+  "procedure": ["Visit your bank branch or use net banking", "Fill the APY form and choose your pension amount", "Allow auto-debit of the monthly contribution"],
+  "url": "https://www.jansuraksha.gov.in", "last_verified": "SAMPLE - verify before use",
+  "i18n": {"hi": {"name": "अटल पेंशन योजना", "benefits": "आपके योगदान के अनुसार 60 वर्ष की आयु से ₹1,000 से ₹5,000 तक की निश्चित मासिक पेंशन",
+    "documents": ["आधार", "बचत बैंक खाता", "मोबाइल नंबर"],
+    "procedure": ["अपनी बैंक शाखा में जाएँ या नेट बैंकिंग का उपयोग करें", "एपीवाई फ़ॉर्म भरें और पेंशन राशि चुनें", "मासिक योगदान के ऑटो-डेबिट की अनुमति दें"]}}
+ }
+]

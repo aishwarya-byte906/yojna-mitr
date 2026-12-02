@@ -1,0 +1,101 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* SchemeSaathi design system — 60% off-white, 30% midnight slate, 10% teal */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-slate: var(--slate);
+  --color-slate-foreground: var(--slate-foreground);
+  --color-teal-soft: var(--teal-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --shadow-card: var(--shadow-card);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.005 95);
+  --foreground: oklch(0.24 0.035 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.035 255);
+  --primary: oklch(0.6 0.12 185);
+  --primary-foreground: oklch(0.99 0.005 185);
+  --secondary: oklch(0.955 0.008 95);
+  --secondary-foreground: oklch(0.24 0.035 255);
+  --muted: oklch(0.955 0.008 95);
+  --muted-foreground: oklch(0.5 0.025 255);
+  --accent: oklch(0.95 0.035 185);
+  --accent-foreground: oklch(0.38 0.08 190);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.01 95);
+  --input: oklch(0.89 0.012 95);
+  --ring: oklch(0.6 0.12 185);
+  --slate: oklch(0.24 0.035 255);
+  --slate-foreground: oklch(0.96 0.008 95);
+  --teal-soft: oklch(0.95 0.035 185);
+  --success: oklch(0.6 0.13 155);
+  --warning: oklch(0.75 0.14 75);
+  --shadow-card: 0 1px 2px oklch(0.24 0.035 255 / 0.04), 0 8px 24px -12px oklch(0.24 0.035 255 / 0.12);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+@utility card-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid var(--input);
+  background: var(--card);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  outline: none;
+  &:focus { border-color: var(--ring); box-shadow: 0 0 0 3px oklch(0.6 0.12 185 / 0.18); }
+}

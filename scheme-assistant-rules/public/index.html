@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government Scheme Assistant</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1f2933;--mut:#667085;--line:#e4ddd0;--acc:#c2410c;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#17140f;--card:#211d16;--ink:#f3eee4;--mut:#a79f90;--line:#3a3328;--acc:#fb923c;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans","Noto Sans Devanagari",sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:16px;display:grid;gap:16px}@media(min-width:860px){.wrap{grid-template-columns:330px 1fr;align-items:start}}
+header{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-size:1.3rem;margin:0}h1 small{display:block;font-weight:400;font-size:.82rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 3px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px}
+input.need,select.need{border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 30%,transparent)}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--acc);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.note{font-size:.8rem;color:var(--mut)}
+.tag{font-size:.75rem;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.ELIGIBLE{color:var(--ok)}.POTENTIALLY_ELIGIBLE{color:var(--warn)}.INELIGIBLE{color:var(--bad)}.NEEDS_MORE_INFORMATION{color:var(--mut)}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.head h3{margin:0;font-size:1.05rem}
+h4{margin:14px 0 4px;font-size:.88rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+ul,ol{margin:0;padding-left:20px}li.pass::marker{color:var(--ok)}
+.chk{list-style:none;padding:0}.chk li{margin:3px 0}.pass .r{color:var(--ok)}.fail .r{color:var(--bad)}.verify .r,.missing .r{color:var(--warn)}.r{font-size:.8rem;font-weight:600;margin-right:6px}
+.alert{border-left:4px solid var(--warn);padding:8px 12px;background:color-mix(in srgb,var(--warn) 10%,var(--card));border-radius:6px}
+a{color:var(--acc)}summary{cursor:pointer;color:var(--mut);margin:8px 0}
+</style></head><body><div class="wrap">
+<header><h1 id="title"></h1><select id="lang" style="width:auto" aria-label="Language"></select></header>
+<aside><form id="form" class="card"></form></aside>
+<main id="out"></main>
+</div>
+<script type="module">
+import {LANGS,T,STATES} from "./i18n.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=localStorage.getItem("lang")||"en", last=null, need=[];
+const yn=t=>[["yes",t.yes],["no",t.no]];
+const FIELDS=t=>[
+ {k:"age",type:"number"},
+ {k:"state",opts:STATES.map(s=>[s,s])},
+ {k:"residence",opts:[["rural",t.rural],["urban",t.urban]]},
+ {k:"housing",opts:[["pucca",t.pucca],["kutcha",t.kutcha],["none",t.none]]},
+ {k:"owns_land",opts:yn(t)},{k:"income_tax_payer",opts:yn(t)},{k:"has_bank_account",opts:yn(t)}];
+
+function build(){const t=T[lang],keep=Object.fromEntries(new FormData($("form")));
+ document.documentElement.lang=lang;$("title").innerHTML=`🇮🇳 ${esc(t.title)}<small>${esc(t.sub)}</small>`;
+ $("lang").innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===lang?"selected":""}>${v}</option>`).join("");
+ $("form").innerHTML=`<p class="note" style="margin-top:0">${esc(t.privacy)}</p>`+FIELDS(t).map(f=>`<label for="${f.k}">${esc(t[f.k])}</label>`+
+  (f.opts?`<select id="${f.k}" name="${f.k}"><option value="">${esc(t.select)}</option>${f.opts.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`
+  :`<input id="${f.k}" name="${f.k}" type="number" min="0" max="120" inputmode="numeric">`)).join("")+
+  `<div style="margin-top:16px;display:flex;gap:8px"><button type="submit">${esc(t.find)}</button><button type="button" class="ghost" id="reset">${esc(t.reset)}</button></div>`;
+ for(const[k,v]of Object.entries(keep)){if($(k))$(k).value=v}
+ need.forEach(k=>$(k)?.classList.add("need"));
+ $("reset").onclick=()=>{last=null;need=[];build();render()};render()}
+
+function valLabel(t,field,v){const f=FIELDS(t).find(x=>x.k===field);const o=f?.opts?.find(([x])=>x===String(v));return o?o[1]:v}
+
+function card(r,t){const h=lang==="hi"?(r.i18n.hi||{}):{};const L=(a,b)=>lang==="hi"&&b?b:a;
+ const checks=r.checks.map(c=>`<li class="${c.result}"><span class="r">${esc(t[c.result])}</span>${esc(L(c.label,c.label_hi))}${c.value!==undefined&&c.result!=="verify"?` <span class="note">(${esc(valLabel(t,c.field,c.value))})</span>`:""}</li>`).join("");
+ const list=(a,b,tag="ul")=>`<${tag}>${(b||a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</${tag}>`;
+ return `<article class="card"><div class="head"><h3>${esc(h.name||r.scheme_name)}<div class="note">${esc(r.department)} · ${esc(r.level)}</div></h3><span class="tag ${r.status}">${esc(t[r.status])}</span></div>
+ <h4>${esc(t.why)}</h4><ul class="chk">${checks}</ul>
+ <h4>${esc(t.benefits)}</h4><p style="margin:0">${esc(h.benefits||r.benefits)}</p>
+ <h4>${esc(t.docs)}</h4>${list(r.required_documents,h.documents)}
+ <h4>${esc(t.apply)}</h4>${list(r.how_to_apply,h.procedure,"ol")}
+ <h4>${esc(t.link)}</h4><a href="${esc(r.official_url)}" target="_blank" rel="noopener">${esc(r.official_url)}</a>
+ <h4>${esc(t.note)}</h4><p class="note" style="margin:0">${esc(t.noteText)} ${esc(r.last_verified)}</p></article>`}
+
+function render(){const t=T[lang];
+ if(!last){$("out").innerHTML=`<div class="card"><p>${esc(t.intro)}</p><p class="note">${esc(t.disclaimer)}</p></div>`;return}
+ const good=last.filter(r=>["ELIGIBLE","POTENTIALLY_ELIGIBLE"].includes(r.status)),info=last.filter(r=>r.status==="NEEDS_MORE_INFORMATION"),bad=last.filter(r=>r.status==="INELIGIBLE");
+ let h=`<h2 style="margin:0 0 10px;font-size:1.1rem">${esc(t.results)}</h2>`;
+ if(need.length)h+=`<div class="alert card"><b>${esc(t.more)}</b><ul>${need.map(k=>`<li>${esc(t[k])}</li>`).join("")}</ul></div>`;
+ if(!good.length&&!info.length)h+=`<div class="card">${esc(t.noneFound)}</div>`;
+ h+=good.map(r=>card(r,t)).join("")+info.map(r=>card(r,t)).join("");
+ if(bad.length)h+=`<details><summary>${esc(t.notEligibleHead)} (${bad.length})</summary>${bad.map(r=>card(r,t)).join("")}</details>`;
+ $("out").innerHTML=h+`<p class="note">${esc(t.disclaimer)}</p>`}
+
+$("form").addEventListener("submit",async e=>{e.preventDefault();
+ const profile=Object.fromEntries([...new FormData($("form"))].filter(([,v])=>v!==""));
+ try{const r=await fetch("/api/match",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile})});
+  if(!r.ok)throw 0;last=(await r.json()).results;
+  need=[...new Set(last.flatMap(x=>x.missing_information))];build();window.scrollTo({top:0,behavior:"smooth"})}
+ catch{$("out").innerHTML=`<div class="card">${esc(T[lang].error)}</div>`}});
+$("lang").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("lang",lang);build()});
+build();
+</script></body></html>

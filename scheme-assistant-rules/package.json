@@ -1,0 +1,11 @@
+{
+  "name": "government-scheme-assistant-rules",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Rule-based government scheme eligibility checker. No API key, no AI model, no dependencies.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
